@@ -1,0 +1,32 @@
+# Example decision-log registry. The real one is machine-local, at
+# ${XDG_CONFIG_HOME:-~/.config}/decision-log/projects.yml (or $DECISION_LOG_REGISTRY),
+# because it names private repos and paths. Copy this there to start.
+#
+# Maps where a decision was made to one project key. Most specific match wins:
+# a repo path, then a bb project id, then a whole repo. A repo with no entry
+# uses its owner/repo as the key, except the monorepos below. Unmatched
+# decisions wait in the _inbox view; adding an entry moves them, because
+# projects are resolved when views are built, not when rounds are logged.
+projects:
+  decision-log:
+    - repo: fatbattk/dotfiles
+      path: decision-log
+    - repo: fatbattk/dotfiles
+      path: omp/extensions/decision-log
+  dungeon:
+    - repo: arcade/mono
+      path: games/dungeon
+    - bb_project: proj_dungeon
+
+monorepos:
+  - arcade/mono
+
+# PR hosts besides github.com: domain → short host key, used in PR keys and
+# view file names (`<host>-<owner>__<repo>-<n>.md`).
+pr_hosts:
+  git.example.com: example
+
+# Commands besides `gh pr create` that create PRs; when one prints exactly one
+# PR link, this session's unlinked rounds are linked to it.
+pr_commands:
+  - git-example submit
